@@ -91,8 +91,9 @@ void setupTopology(const TopologyState& state) {
     udpBins.bins[0].numBuffers = 10;  // Note the [0] index
     udpBufferManager.setup(0x100, 0, mallocator, udpBins);
     
-    udp.configureSend("192.168.2.32", 50010);  // Testing sending information to this port 
-    udp.configureRecv("192.168.2.31", 50005);  // Listen on my own port
+    udp.configureSend("192.168.1.32", 60010);  // Testing sending information to this port 
+    //udp.configureRecv("192.168.1.48", 60005);  // Listen on my own port
+    udp.configureRecv("192.168.2.31", 60005);  // Listen on my own port
     Drv::SocketIpStatus udp_status = udp.open();
     Os::TaskString taskName("UdpRecvTask");
     udp.start(taskName);

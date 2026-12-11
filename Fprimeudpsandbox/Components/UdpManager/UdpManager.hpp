@@ -9,6 +9,10 @@
 
 #include "Fprimeudpsandbox/Components/UdpManager/UdpManagerComponentAc.hpp"
 #include <cstring>
+#include <Fw/Types/BasicTypes.hpp>
+#include <vector>
+#include <fstream>
+#include <string>
 namespace Fprimeudpsandbox {
 
 class UdpManager final : public UdpManagerComponentBase {
@@ -24,7 +28,17 @@ class UdpManager final : public UdpManagerComponentBase {
     //! Destroy UdpManager object
     ~UdpManager();
 
+    bool addChunk(const U8* payload, U32 len, std::vector<U8>& out, U16& imgIdOut);
+    bool saveImage(const std::string& path, const std::vector<U8>& image);
   private:
+
+
+    // Stuff for the image capturing
+    bool m_active = false;
+    U16  m_imgId = 0, m_cnt = 0, m_received = 0;
+    std::vector<std::vector<U8>> m_chunks;
+    std::vector<bool>            m_have;
+    std::string m_photoDir = "/home/ganymede/node_photos";
     // ----------------------------------------------------------------------
     // Handler implementations for typed input ports
     // ----------------------------------------------------------------------
